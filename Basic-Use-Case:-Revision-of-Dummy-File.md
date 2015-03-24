@@ -89,47 +89,31 @@ The client specifies the URI for the revised entity;
 3/ agentDN
 This parameter indicates which agent performed the revision operation on the target entity.
 
-#### Prizms accepts the client's PROV pingback
+#### Komadu-Pingback-Server accepts the client's PROV pingback
 
-On the server, we see the access metadata and can retrieve it.
-
-```
-$ cd /home/prizms/prizms/opendap/data/source/provenanceweb-org/prov-pingback/version
-$ ls
-drwxr-xr-x 2 prizms prizms 4096 2014-02-03 20:32 20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10
-$ ls 20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10/access.ttl
-$ cd 20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10
-$ cr-retrieve.sh -w
-```
+On the server, it will retrieve related access metadata based on the Pingback-URI. The access metadata is used to indicate parameters for Komadu-Pingback-Server to send the revision provenance back to Komadu Server.
 
 __access.ttl__ contains:
 
 ```
-@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix foaf:       <http://xmlns.com/foaf/0.1/> .
-@prefix conversion: <http://purl.org/twc/vocab/conversion/> .
-@prefix dcat:       <http://www.w3.org/ns/dcat#> .
-@prefix void:       <http://rdfs.org/ns/void#> .
-@prefix nfo:        <http://www.semanticdesktop.org/ontologies/nfo/#> .
-@prefix prov:       <http://www.w3.org/ns/prov#> .
-@prefix datafaqs:   <http://purl.org/twc/vocab/datafaqs#> .
-@prefix :           <http://opendap.tw.rpi.edu/id/> .
-
-<http://opendap.tw.rpi.edu/source/provenanceweb-org/dataset/prov-pingback/version/20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10>
-   a void:Dataset, dcat:Dataset, conversion:PingbackDataset;
-   conversion:source_identifier  "provenanceweb-org";
-   conversion:dataset_identifier "prov-pingback";
-   prov:wasDerivedFrom <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12>;
-   prov:wasDerivedFrom :download_d99a2dbf06b7d1e7cf6faf7e9720fd10;
-.
-
-:download_d99a2dbf06b7d1e7cf6faf7e9720fd10
-   a dcat:Distribution;
-   dcat:downloadURL <http://provenanceweb.org/source/provenanceweb/file/opendap-disneyland/version/2014-Mar-04/conversion/provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz>;
-.
+@prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>.
+@prefix foaf:<http://xmlns.com/foaf/0.1/>.
+@prefix conversion:<http://purl.org/twc/vocab/conversion/>.
+@prefix dcat:<http://www.w3.org/ns/dcat#>.
+@prefix void:<http://rdfs.org/ns/void#>.
+@prefix nfo:<http://www.semanticdesktop.org/ontologies/nfo/#>.
+@prefix prov:<http://www.w3.org/ns/prov#>.
+@prefix datafaqs:<http://purl.org/twc/vocab/datafaqs#>.
+@prefix:<http://komadu.d2i.indiana.edu>.
+<http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey>
+conversion:source_identifier  "komadu";
+conversion:dataset_identifier "pingback";
+prov:wasDerivedFrom <http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa>;
+prov:wasDerivedFrom file://foo/bar/data6.txt_7400;
+prov:wasGeneratedBy http://localhost:8080/axis2/services/KomaduService;
 ```
 
-The access.ttl includes `prov:wasDerivedFrom <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12/response>` to point back to the request that the client made.
+The access.ttl includes `prov:wasDerivedFrom <http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa>` to point back to the request that the client made.
 
 #### Retrieving, verifying, and publishing the PROV pingback
 
