@@ -33,9 +33,9 @@ http://localhost:8080/Komadu-Pingback-Server/query/entity?serviceURI=http://loca
 
 Through this query, the client specify two important parameters which are specified in PROV-AQ documents:
 
-<serviceURI> -- the URI of a provenance query service.
+1/ serviceURI -- the URI of a provenance query service.
 
-<queryURI> -- or called target-URI; a URI denoting a resource (including any constrained resource), and which identifies that resource for the purpose of expressing provenance. Such a resource is typically an entity in the sense of [PROV-DM], but may be something else described by provenance records, such as an activity.
+2/ queryURI -- or called target-URI; a URI denoting a resource (including any constrained resource), and which identifies that resource for the purpose of expressing provenance. Such a resource is typically an entity in the sense of [PROV-DM], but may be something else described by provenance records, such as an activity.
 
 That request returns HTTP Header:
 
@@ -50,14 +50,17 @@ rel="http://www.w3.org/ns/prov#pingback";
 
 The response includes two links:
 
-<Provenance-URI>: a URI denoting some provenance record.
+1/ Provenance-URI: a URI denoting some provenance record.
 In this case, the client can view the provenance with 
+```
 http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/response
+```
 
-<Pingback-URI>: the URI of a provenance pingback service that can receive references to additional provenance related to an entity.
+2/ Pingback-URI: the URI of a provenance pingback service that can receive references to additional provenance related to an entity.
 In this case which is:
+```
 http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey
-
+```
 #### OPeNDAP's provenance recording of the request
 
 ```
