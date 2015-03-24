@@ -22,7 +22,7 @@ The following activity diagram illustrates the interactions between an Komadu+Ko
 
 <a href="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland.pdf">
    <img src="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/sequenceDiagram.png"
-        alt="sequence diagram for provenance of Disneyland LiDAR"
+        alt="sequence diagram for interactions between Komadu+Komadu-Pingback-Server and one of its clients"
         width="700"/>
 </a>
 
