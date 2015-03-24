@@ -91,7 +91,7 @@ This parameter indicates which agent performed the revision operation on the tar
 
 #### Komadu-Pingback-Server accepts the client's PROV pingback
 
-On the server, it will retrieve related access metadata based on the Pingback-URI. The access metadata is used to indicate parameters for Komadu-Pingback-Server to send the revision provenance back to Komadu Server.
+On the server, it will retrieve related access metadata based on the Pingback-URI. The access metadata is used to indicate parameters for Komadu-Pingback-Server to publish the revision provenance back to Komadu Server.
 
 __access.ttl__ contains:
 
@@ -115,80 +115,15 @@ prov:wasGeneratedBy http://localhost:8080/axis2/services/KomaduService;
 
 The access.ttl includes `prov:wasDerivedFrom <http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa>` to point back to the request that the client made.
 
-#### Retrieving, verifying, and publishing the PROV pingback
+#### Publishing the PROV pingback to Komadu
 
-The access.ttl file is a trigger for Prizms to retrieve it, which is done by cron with `cr-retrieve.sh -w --skip-if-exists`:
+The access.ttl file is a trigger for Komadu-Pingback-Server to publish the revision provenance back to Komadu.
+So when the publication is done, the client will receive the response as updated provenance entity graph for the target entity.
 
-```
-$ cd /home/prizms/prizms/opendap/data/source/provenanceweb-org/prov-pingback/version
-$ cr-retrieve.sh -w --skip-if-exists
-$ ls 20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10/source
-provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz
-provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz.prov.ttl
-provenanceweb-opendap-disneyland-2014-Mar-04.ttl
-provenanceweb-opendap-disneyland-2014-Mar-04.ttl.prov.ttl
-cr-droid.ttl
-```
+For demonstrating the forward provenance published from pingback server, we use a visualization plugin of Komadu to visualize the original entity graph and the entity graph with forward provenance of the target entity as below:
 
-The [Secondary Derivative Dataset](https://github.com/timrdf/csv2rdf4lod-automation/wiki/Secondary-Derivative-Datasets) `pr-aggregate-pingbacks` 
-
-```
-prizms@opendap:~/prizms/opendap/data/source/us/pr-aggregate-pingbacks/version$ cr-retrieve.sh -w --skip-if-exists
-```
-
-So that it can be available as Linked Data (the dataset for the client's provenance has URI http://opendap.tw.rpi.edu/source/provenanceweb-org/dataset/prov-pingback/version/20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10):
-
-```
-curl -H "Accept: text/turtle" -L http://opendap.tw.rpi.edu/source/provenanceweb-org/dataset/prov-pingback/version/20140304-1393967542-ab12-13ee2e4f64dffcc750356da9dcc9
-<http://opendap.tw.rpi.edu/source/provenanceweb-org/dataset/prov-pingback/version/20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10>
-   rdf:type ns2:VersionedDataset , ns0:Dataset ;                                       
-   ns3:modified "2014-02-03T20:36:13Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
-   ns2:source_identifier "provenanceweb-org" ;
-   ns2:version_identifier "20140304-1393967542-ab12-d99a2dbf06b7d1e7cf6faf7e9720fd10" ;
-   ns2:base_uri "http://opendap.tw.rpi.edu" ;
-   ns2:dataset_identifier "prov-pingback" .
-```
-
-```
-prefix prov: <http://www.w3.org/ns/prov#>
-
-select distinct ?derivation 
-{
-  ?derivation 
-  (prov:wasDerivedFrom | prov:wasQuotedFrom | prov:wasRevisionOf | prov:hadPrimarySource)+ 
-  <http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc.ascii?northing%5B730241%5D,easting%5B730241%5D,altitude%5B730241%5D,intensity%5B730241%5D,category%5B730241%5D> .
-}
-```
-
-http://opendap.tw.rpi.edu/sparql
-
-```
-prefix prov:    <http://www.w3.org/ns/prov#>
-prefix dcterms: <http://purl.org/dc/terms/>
-prefix foaf:    <http://xmlns.com/foaf/0.1/>
-
-select distinct ?inputWWW ?client_copy ?client_derivation ?format ?formatL
-where {
-  ?response
-    foaf:isPrimaryTopicOf <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12>;
-    prov:wasDerivedFrom ?input .
-
-  ?input
-    prov:specializationOf ?inputWWW .
-
-  ?client_copy
-    (prov:wasDerivedFrom | prov:wasQuotedFrom) ?inputWWW .
-
-  ?client_derivation (prov:wasDerivedFrom | prov:wasQuotedFrom)+ ?client_copy .
-  optional{
-    ?client_derivation dcterms:format ?format 
-                            optional {?format dcterms:title ?formatL}
-  }
-}
-```
-### What is next
-
-* http://comlmaps.org/how-to/layers-and-resources/oceanographic-data/global-hycom-model describes a data processing that we could use for the next use case.
-
-20140304-1393967542-ab12
-d99a2dbf06b7d1e7cf6faf7e9720fd10
+<a href="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/usecase_visualization.png">
+   <img src="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/usecase_visualization.png"
+        alt="Basic Use Case Visualization Pic"
+        width="700"/>
+</a>
