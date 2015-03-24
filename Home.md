@@ -10,6 +10,12 @@ We utilize the Prizms system [3], which emerged from the need to create high qua
 
 In general, our work makes an attempt to build a PROV pingback model for Komadu Provenance system to connect existing provenance system with interconnected web of provenance and provide a technical model to involve downstream parties in the publication process of provenance and record forward provenance after the resource left originators’ purview. We believe this work will form an essential step towards a distributed web of data publications, where the provenance can be adopted more widely.
 
+[1]. De Nies, T., Meusel, R., Ritze, D., Eckert, K., Dimou, A., De Vocht, L., Verborgh, R., Mannens, E., and Van de Walle, R. DEMO: A Lightweight Provenance Pingback and Query Service for Web Publications. 5th Intl. Provenance and Annotation Workshop (IPAW), 2014
+
+[2]. Beth Plale, Isuru Suriarachchi, Quan Zhou, and Devarshi GhoshalKomadu. Provenance Collection tool (Version 1.0). Available from http://d2i.indiana.edu/provenance_komadu
+
+[3]. Timothy Lebo, Patrick West, and Deborah L. McGuinness. Walking into the Future with PROV Pingback : An Application to OPeNDAP using Prizms. 5th Intl. Provenance and Annotation Workshop (IPAW), 2014
+
 #### Sequence diagram
 
 The following activity diagram illustrates the interactions between an OPeNDAP+PROV [pingback] server and one of its clients.
