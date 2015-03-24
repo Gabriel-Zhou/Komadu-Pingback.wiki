@@ -21,7 +21,7 @@ In general, our work makes an attempt to build a PROV pingback model for Komadu 
 The following activity diagram illustrates the interactions between an Komadu+Komadu-Pingback-Server[pingback] and one of its clients.
 
 <a href="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland.pdf">
-   <img src="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland.png"
+   <img src="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/sequenceDiagram.png"
         alt="sequence diagram for provenance of Disneyland LiDAR"
         width="700"/>
 </a>
