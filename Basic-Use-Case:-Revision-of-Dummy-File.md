@@ -26,22 +26,37 @@ The following activity diagram illustrates the interactions between an Komadu+Ko
         width="700"/>
 </a>
 
-#### Requesting a portion of the LiDAR file
+#### Querying of the Dummy file
 
-Then, a client can request a portion with the request: http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc.ascii?northing[730241],easting[730241],altitude[730241],intensity[730241],category[730241]. This subset isn't very interesting, since we're only getting the 7th data point in the series of points. It would be more interesting to select all uncategorized data points, but the current organization of our NetCDF file doesn't support that. This problem is more with OPeNDAP+NetCDF and not the provenance of OPeNDAP requests, so we'll look over this for now.
+The client can send query of the dummy file with the request: 
+http://localhost:8080/Komadu-Pingback-Server/query/entity?serviceURI=http://localhost:8080/axis2/services/KomaduService&queryURI=file://foo/bar/data6.txt_7400
+
+Through this query, the client specify two important parameters which are specified in PROV-AQ documents:
+
+<serviceURI> -- the URI of a provenance query service.
+
+<queryURI> -- or called target-URI; a URI denoting a resource (including any constrained resource), and which identifies that resource for the purpose of expressing provenance. Such a resource is typically an entity in the sense of [PROV-DM], but may be something else described by provenance records, such as an activity.
 
 That request returns HTTP Header:
 
 ```
 HTTP/1.1 200 OK
-Link: <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12>;
-  rel="http://www.w3.org/ns/prov#has_provenance";
-  anchor="http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12/response"
-Link: <http://opendap.tw.rpi.edu/prov-pingback/20140304-1393967542-ab12/mykey>;
-  rel="http://www.w3.org/ns/prov#pingback";
+Link: <http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa>;
+rel="http://www.w3.org/ns/prov#has_provenance";
+anchor="http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/response";
+Link: <http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey>;
+rel="http://www.w3.org/ns/prov#pingback";
 ```
 
-Resolve [issue 32](https://github.com/tetherless-world/opendap/issues/32) to shorten the duration that the has_provenance link 404s before it 200s. 
+The response includes two links:
+
+<Provenance-URI>: a URI denoting some provenance record.
+In this case, the client can view the provenance with 
+http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/response
+
+<Pingback-URI>: the URI of a provenance pingback service that can receive references to additional provenance related to an entity.
+In this case which is:
+http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey
 
 #### OPeNDAP's provenance recording of the request
 
