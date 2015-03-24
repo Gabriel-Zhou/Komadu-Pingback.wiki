@@ -6,7 +6,7 @@ Additionally, in most current implementation of PROV-AQ (Access and Query), the 
 
 According to impediments of current implementation for PROV-AQ, our work aims to provide a technical foundation by developing PROV pingback Model for Komadu Provenance system [2] to bridge the gap between existing PROV systems and interconnected web of provenance and also take the responsibility over the provenance out of publishers to the PROV-Pings instance (and thus within the crowd). 
 
-We utilize the Prizms system [3], which emerged from the need to create high quality Linked Data and has evolved into a Linked Data platform with replicability, reproducibility and transparency of its published data. Prizms provides consistent provenance capture, metadata description and hosting using many ETL processes. On the other hand, PROV pingback enables the establishment of forward-links, e.g. to get to know which resources are based on a certain resource or the usage of the resource after the resource left the publishers’ purview. It addresses the practical need for upstream parties to obtain provenance recorded by downstream parties such as data consumers and data curators based on the HTTP link head. It provides easy-to-use APIs to record provenance of downstream derivations such as revision, specialization and entity derivation. A sequence diagram for our implementation is as Fig. 1.
+We utilize the Prizms system [3], which emerged from the need to create high quality Linked Data and has evolved into a Linked Data platform with replicability, reproducibility and transparency of its published data. Prizms provides consistent provenance capture, metadata description and hosting using many ETL processes. On the other hand, PROV pingback enables the establishment of forward-links, e.g. to get to know which resources are based on a certain resource or the usage of the resource after the resource left the publishers’ purview. It addresses the practical need for upstream parties to obtain provenance recorded by downstream parties such as data consumers and data curators based on the HTTP link head. It provides easy-to-use APIs to record provenance of downstream derivations such as revision, specialization and entity derivation. A sequence diagram for our implementation is as figure below.
 
 In general, our work makes an attempt to build a PROV pingback model for Komadu Provenance system to connect existing provenance system with interconnected web of provenance and provide a technical model to involve downstream parties in the publication process of provenance and record forward provenance after the resource left originators’ purview. We believe this work will form an essential step towards a distributed web of data publications, where the provenance can be adopted more widely.
 
@@ -18,104 +18,13 @@ In general, our work makes an attempt to build a PROV pingback model for Komadu 
 
 #### Sequence diagram
 
-The following activity diagram illustrates the interactions between an OPeNDAP+PROV [pingback] server and one of its clients.
+The following activity diagram illustrates the interactions between an Komadu+Komadu-Pingback-Server[pingback] and one of its clients.
 
 <a href="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland.pdf">
    <img src="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland.png"
         alt="sequence diagram for provenance of Disneyland LiDAR"
         width="700"/>
 </a>
-
-#### PROV diagram
-
-The following diagram shows a PROV representation of the OPeNDAP request used in this use case.
-
-<a href="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland-prov.pdf">
-   <img src="https://raw.github.com/tetherless-world/opendap/master/doc/disneyland-prov.png"
-        width="500"/>
-</a>
-#### Publishing the USGS LAS LiDAR as NetCDF-4 (aka HDF5) in OPeNDAP
-
-[libLAS](http://www.liblas.org/download.html) is a set of tools to work with the [[LAS]] format, which is how USGS provides its LiDAR at http://earthexplorer.usgs.gov. Getting the LiDAR from USGS is kind of convoluted, but the example that we're using came from [CA_OrangeCo_2011_metadata.zip](http://dds.cr.usgs.gov/lidar/CA/2011/CA_OrangeCo_2011/metadata/CA_OrangeCo_2011_metadata.zip).
-
-Let's grab it, remember where we got it from, and serve it in OPeNDAP at http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland :
-
-```
-lebot@opendap:$ cd /opt/opendap/branch/share/hyrax/ipaw2014
-lebot@opendap:$ mkdir disneyland; cd disneyland
-lebot@opendap:$ pcurl.sh http://dds.cr.usgs.gov/lidar/CA/2011/CA_OrangeCo_2011/metadata/CA_OrangeCo_2011_metadata.zip
-lebot@opendap:$ l
-total 24956
--rw-r--r-- 1 lebot tw     6106 2014-01-31 16:27 CA_OrangeCo_2011_metadata.zip.prov.ttl
--rw-r--r-- 1 lebot tw 25544901 2014-01-31 16:27 CA_OrangeCo_2011_metadata.zip
-
-lebot@opendap:$ punzip.sh CA_OrangeCo_2011_metadata.zip
-...
-```
-
-We can see the attributes available on the first point in the file:
-
-```
-libLAS-1.7.0/lasinfo CA_OrangeCo_2011_000402.las -p 0
----------------------------------------------------------
-  X: 			414160.250000
-  Y: 			3742079.060000
-  Z: 			58.960000
-  Time: 		8715464.691142
-  Return Number: 	1
-  Return Count: 	1
-  Flightline Edge: 	0
-  Intensity: 		91
-  Scan Direction: 	0
-  Scan Angle Rank: 	-18
-  Classification: 	Unclassified
-         witheld: 	false
-        keypoint: 	false
-       synthetic: 	false
-  RGB Color: 		0 0 0
----------------------------------------------------------
-```
-
-LAS is binary, but it can be transformed to text with "las2txt":
-
-```
-libLAS-1.7.0/las2txt -i CA_OrangeCo_2011_000402.las -o CA_OrangeCo_2011_000402.txt --delimiter " " --parse xyziC
-...
-414783.24 3741669.72 40.32 26 Water
-414782.09 3741669.31 40.44 3 Water
-414782.73 3741670.04 40.40 10 Water
-414782.03 3741670.63 40.28 26 Water
-414781.51 3741671.03 40.34 22 Water
-...
-```
-
-OPeNDAP doesn't support the [[LAS]] format, so we'll stuff it into [[NetCDF]]-4, which is [[HDF5]] compliant: [CA_OrangeCo_2011_000402.txt.cdl.nc.html](http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc.html). The following shows [an example CDL](https://github.com/tetherless-world/opendap/blob/master/data/source/usgs-gov/earthexplorer/version/disneyland-2014-Jan-31/manual/CA_OrangeCo_2011_000402.sample.cdl) for five of the data points. For our use case, we're pretending that we don't know what category each point is (e.g., water, ground). Here, we pretend that separate individuals derive those conclusions on their own "downstream" from the original source, and pingback their results.
-
-```
-netcdf disneyland_lidar {
-
-dimensions:
-   point = 5 ;
-
-variables:
-   float northing(point) ;
-      northing:units = "UTM meters; zone 11" ;
-   float easting(point) ;
-      easting:units = "UTM meters; zone 11" ;
-   float altitude(point) ;
-      altitude:units = "?" ;
-   float intensity(point) ;
-      intensity:units = "?" ;
-   int category(point) ;
-
-data:
-   northing = 414783.24, 414782.09, 414782.73, 414782.03, 414781.51 ;
-   easting = 3741669.72, 3741669.31, 3741670.04, 3741670.63, 3741671.03 ;
-   altitude = 40.32, 40.44, 40.40, 40.28, 40.34 ;
-   intensity = 26, 3, 10, 26, 22 ;
-   category = 0, 0, 0, 0, 0 ;
-}
-```
 
 #### Requesting a portion of the LiDAR file
 
