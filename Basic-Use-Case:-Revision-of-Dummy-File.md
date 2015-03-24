@@ -61,126 +61,33 @@ In this case which is:
 ```
 http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey
 ```
-#### OPeNDAP's provenance recording of the request
+
+#### The client's derivation: revision of dummy file
+
+Client can update the dummy file and create a new revised file for example file://foo/bar/revision_data6.txt_7400
+
+and then, the client reports this revision provenance back to Komadu with the following request:
 
 ```
-$ cd /home/prizms/prizms/opendap/data/source/us/opendap-prov/version
-$ ls
-drwxr-xr-x 4 prizms prizms 4096 2014-02-03 19:43 20140304-1393967542-ab12
-
-$ cat 20140304-1393967542-ab12/source/opendap-provenance.ttl 
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix dcterms: <http://purl.org/dc/terms/>.
-@prefix foaf:    <http://xmlns.com/foaf/0.1/>.
-@prefix prov:    <http://www.w3.org/ns/prov#>.
-@prefix pml:     <http://provenanceweb.org/ns/pml#>.
-
-@base <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12/>.
-
-<data-dds/1> a prov:Entity;
-   dcterms:format <https://github.com/tetherless-world/opendap/issues/45#datadds>;
-.
-<used/1> a prov:Entity;
-   rdfs:label "container name: /opt/opendap/branch/share/hyrax//ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc";
-   prov:specializationOf <http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc>;
-   rdfs:comment " container type: stream";
-   dcterms:format <https://github.com/tetherless-world/opendap/wiki/OPeNDAP-Vocabulary#wiki-abstract-netcdf>;
-.
-
-<data-dds/1> prov:wasDerivedFrom <used/1>;
-.
-
-<load/1> a prov:Activity;
-         prov:wasAssociatedWith <http://opendap.tw.rpi.edu/id/component/netcdf_handler>;
-         prov:used <used/1>;
-         prov:generated <data-dds/1>;
-.
-
-<constraining> a prov:Activity;
-   prov:wasAssociatedWith <http://opendap.tw.rpi.edu/id/component/dap_module>;
-   prov:qualifiedAssociation <constraining/association>;
-   prov:used <data-dds/1>;
-   prov:generated <response/data-dds>;
-.
-
-<constraining/association>;
-   a prov:Association;
-   prov:hadPlan <used/1/constraint>;
-.
-
-<response/data-dds> a prov:Entity;
-   dcterms:format <https://github.com/tetherless-world/opendap/issues/45#datadds>;
-.
-
-<transform> a prov:Activity;
-   prov:wasAssociatedWith <http://opendap.tw.rpi.edu/id/component/ascii>;
-   prov:used <response/data-dds>;
-   prov:generated <response>;
-.
-
-<response> a prov:Entity;
-   foaf:isPrimaryTopicOf <http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12>;
-   rdfs:comment "Action: stream";
-   prov:wasDerivedFrom <used/1>;
-   prov:specializationOf <http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc>;
-   dcterms:format <http://provenanceweb.org/format/mime/text/plain>;
-.
+http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey/revision?derivationURI=file://foo/bar/revision_data6.txt_7400&agentDN=quzhou
 ```
 
-Prizms' [cron](https://github.com/timrdf/csv2rdf4lod-automation/blob/master/bin/cr-cron.sh#L177) uses "[cr-publish.sh](https://github.com/timrdf/csv2rdf4lod-automation/blob/master/bin/cr-publish.sh#L129) --idempotent" to invoke the [custom publish trigger](https://github.com/tetherless-world/opendap/blob/master/data/source/us/opendap-prov/version/publish.sh) for the dataset `opendap-prov`. Once the custom publishing trigger finishes, the provenance records are available as Linked Data (The URI for the dataset containing the provenance of the request is http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12).
+In this request, the client specifies parameters as:
 
+1/ Pingback-URI
 ```
-$ curl -H "Accept: text/turtle" -L http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12 
-...
-<http://opendap.tw.rpi.edu/source/us/dataset/opendap-prov/version/20140304-1393967542-ab12>
-    dcterms:modified "2014-02-03T19:43:27Z"^^xsd:dateTime ;
-    conversion:base_uri "http://opendap.tw.rpi.edu" ;
-    conversion:dataset_identifier "opendap-prov" ;
-    conversion:source_identifier "us" ;
-    conversion:version_identifier "20140304-1393967542-ab12" ;
-    void:dataDump <http://opendap.tw.rpi.edu/source/us/file/opendap-prov/version/20140304-1393967542-ab12/conversion/us-opendap-prov-20140304-1393967542-ab12.ttl> ;
-    a conversion:VersionedDataset, void:Dataset .
-...
+http://localhost:8080/Komadu-Pingback-Server/prov-pingback/20150324-ce61bd41-8053-4c18-abff-4c7d10a9f3fa/mykey
 ```
+The client posts the revision provenance to the pingback-URI to indicate references to forward provenance related to the target entity.
 
-The [void:dataDump link](http://opendap.tw.rpi.edu/source/us/file/opendap-prov/version/20140304-1393967542-ab12/conversion/us-opendap-prov-20140304-1393967542-ab12.ttl) allows the consumer to get to the prov records themselves, and TODO: a void:sparqlEndpoint or dcat:distribution to an sd:Service for that file loaded in http://opendap.tw.rpi.edu/sparql.
-
-#### The client's derivation: categorizing the point as water
-
-Client downloads a point to 730241.txt:
-
+2/ derivation-URI
 ```
-$ cd source/provenanceweb/opendap-disneyland/version/2014-Mar-03/source
-$ pcurl.sh 'http://opendap.tw.rpi.edu/tomcat/opendap/ipaw2014/disneyland/CA_OrangeCo_2011_000402.txt.cdl.nc.ascii?northing%5B730241%5D,easting%5B730241%5D,altitude%5B730241%5D,intensity%5B730241%5D,category%5B730241%5D' -n 730241 -e txt
-$ ls
-730241.txt  730241.txt.prov.ttl
+file://foo/bar/revision_data6.txt_7400
 ```
+The client specifies the URI for the revised entity;
 
-and creates 730241.cdl to categorize the point as "Water", the provenance of this is at [730241.cdl.prov.ttl](http://provenanceweb.org/source/provenanceweb/file/opendap-disneyland/version/2014-Feb-03/manual/730241.cdl.prov.ttl), and the client reports this provenance back to opendap.tw.
-
-```
-curl --data-urlencode provenance=http://provenanceweb.org/source/provenanceweb/file/opendap-disneyland/version/2014-Feb-03/manual/730241.cdl.prov.ttl http://opendap.tw.rpi.edu/prov-pingback/20140304-1393967542-ab12/mykey
-```
-
-#### The client's derivation: rendering the LiDAR as an image
-
-```
-$ cd source/provenanceweb/opendap-disneyland/version/2014-Mar-04/manual
-$ pcurl.sh https://github.com/tetherless-world/opendap/raw/master/data/source/usgs-gov/earthexplorer/version/disneyland-2014-Jan-31/manual/CA_OrangeCo_2011_000402.png
-$ ls
-CA_OrangeCo_2011_000402.png  CA_OrangeCo_2011_000402.png.prov.ttl
-$ cd ../; 
-$ cr-droid.sh manual/CA_OrangeCo_2011_000402.png > manual/cr-droid.ttl
-$ cr-droid.sh source/730241.txt                  > source/cr-droid.ttl
-$ justify.sh source/730241.txt manual/CA_OrangeCo_2011_000402.png rendered
-$ cr-publish.sh source/730241.txt* manual/CA_OrangeCo_2011_000402.png* */cr-droid.ttl
-```
-
-Dataset available as data dump [provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz](http://provenanceweb.org/source/provenanceweb/file/opendap-disneyland/version/2014-Mar-04/conversion/provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz)  the client reports this provenance back to opendap.tw.
-
-```
-curl --data-urlencode provenance=http://provenanceweb.org/source/provenanceweb/file/opendap-disneyland/version/2014-Mar-04/conversion/provenanceweb-opendap-disneyland-2014-Mar-04.ttl.gz http://opendap.tw.rpi.edu/prov-pingback/20140304-1393967542-ab12/mykey
-```
+3/ agentDN
+This parameter indicates which agent performed the revision operation on the target entity.
 
 #### Prizms accepts the client's PROV pingback
 
