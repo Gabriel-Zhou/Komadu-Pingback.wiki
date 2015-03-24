@@ -118,7 +118,20 @@ The access.ttl includes `prov:wasDerivedFrom <http://localhost:8080/Komadu-Pingb
 #### Publishing the PROV pingback to Komadu
 
 The access.ttl file is a trigger for Komadu-Pingback-Server to publish the revision provenance back to Komadu.
-So when the publication is done, the client will receive the response as updated provenance entity graph for the target entity.
+So when the publication is done, the client will receive the response as Linked Data below:
+
+```
+curl -L http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-dcce767d-a8db-443c-8d92-4375b2927da6
+<http://localhost:8080/Komadu-Pingback-Server/source/komadu/dataset/pingback/version/20150324-dcce767d-a8db-443c-8d92-4375b2927da6>
+rdf:type ns2:VersionedDataset , ns0:Dataset;
+ns3:modified  "2015-03-24T12:54:14.758-04:00"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+ns2:source_identifier "komadu";
+ns2:version_identifier "20150324-dcce767d-a8db-443c-8d92-4375b2927da6";
+ns2:dataset_identifier "pingback";
+ns2:base_uri "file://foo/bar/data6.txt_7400";
+ns2:derivation_uri "file://foo/bar/revision_data6.txt_7400";
+ns2:agent_DN "quzhou".
+```
 
 For demonstrating the forward provenance published from pingback server, we use a visualization plugin of Komadu to visualize the original entity graph and the entity graph with forward provenance of the target entity as below:
 
