@@ -125,5 +125,5 @@ For demonstrating the forward provenance published from pingback server, we use 
 <a href="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/usecase_visualization.png">
    <img src="https://github.com/Gabriel-Zhou/Komadu-Pingback/blob/master/docs/usecase_visualization.png"
         alt="Basic Use Case Visualization Pic"
-        width="700"/>
+        width="500"/>
 </a>
