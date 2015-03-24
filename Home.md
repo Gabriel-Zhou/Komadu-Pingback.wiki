@@ -1,20 +1,14 @@
-### What is first
+### What we focus
 
-* [[OPeNDAP Provenance]]
-* [[Use case: mockup tracer]] is the first, simplest end-to-end use case.
-* This use case still assumes [[our branch of OPenDAP]], with [[OPeNDAP PROV Module]].
-* Wrestling with getting LAS format into [[HDF5]] or [[netCDF]] to serve it in OPeNDAP.
-* This use case is discussed in our [IPAW 2014 submission](https://github.com/timrdf/prizms/wiki/Publication:-IPAW-2014).
+With the World Wide Web Consortium (W3C) published its PROVenance documents, the provenance community reached a significant milestone in 2013.  PROV was designed to suit Linked Data design principles, and publishing PROV as Linked Data offers great potential for distributed and uncoordinated discovery, access, and use of others’ information. Conversely, PROV can also benefit Linked Data by offering its consumers insight into how data came to be. Unfortunately, this paring of PROV with Linked Data has not yet been used widely, which prohibits all potential advantages to be discovered and adopted.
 
-### What we will cover
+Additionally, in most current implementation of PROV-AQ (Access and Query), the representation of the resource is directly linked to its corresponding provenance, so that only the publisher of the resource is in control of which provenance information is provided. This type of solution gives rise to multiple issues, particularly when there are other parties involved in the PROV publication or downstream process. [1]
 
-This page describes a use case where a PROV pingback-enabled community collaborates to categorize the points in a LiDAR scan of Disneyland.
+According to impediments of current implementation for PROV-AQ, our work aims to provide a technical foundation by developing PROV pingback Model for Komadu Provenance system [2] to bridge the gap between existing PROV systems and interconnected web of provenance and also take the responsibility over the provenance out of publishers to the PROV-Pings instance (and thus within the crowd). 
 
-### Let's get to it
+We utilize the Prizms system [3], which emerged from the need to create high quality Linked Data and has evolved into a Linked Data platform with replicability, reproducibility and transparency of its published data. Prizms provides consistent provenance capture, metadata description and hosting using many ETL processes. On the other hand, PROV pingback enables the establishment of forward-links, e.g. to get to know which resources are based on a certain resource or the usage of the resource after the resource left the publishers’ purview. It addresses the practical need for upstream parties to obtain provenance recorded by downstream parties such as data consumers and data curators based on the HTTP link head. It provides easy-to-use APIs to record provenance of downstream derivations such as revision, specialization and entity derivation. A sequence diagram for our implementation is as Fig. 1.
 
-The following image is a rendering of the Disneyland LiDAR used in this use case.
-
-<img src="https://github.com/tetherless-world/opendap/raw/master/data/source/usgs-gov/earthexplorer/version/disneyland-2014-Jan-31/manual/CA_OrangeCo_2011_000402.png" alt="LiDAR of Disneyland" width="600"/>
+In general, our work makes an attempt to build a PROV pingback model for Komadu Provenance system to connect existing provenance system with interconnected web of provenance and provide a technical model to involve downstream parties in the publication process of provenance and record forward provenance after the resource left originators’ purview. We believe this work will form an essential step towards a distributed web of data publications, where the provenance can be adopted more widely.
 
 #### Sequence diagram
 
